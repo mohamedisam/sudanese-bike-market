@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>سوق الدراجات الهوائية السوداني</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5261767185688825" crossorigin="anonymous"></script>
+<style>
+  :root{
+    --bg:#f4f7f6; --surface:#ffffff; --surface2:#eef4f2; --ink:#12211d; --muted:#5c6f6a;
+    --line:#dce7e3; --brand:#0b7a5f; --brand-dark:#075c47; --brand-soft:#e2f2ec;
+    --turq:#0ea5a4; --price:#0b7a5f; --wa:#1faa55; --wa-dark:#15803d;
+    --warn-bg:#fdf3e3; --warn-line:#f0d9ae; --warn-ink:#7a5410;
+    --chip:#eef4f2; --shadow:0 2px 10px rgba(10,60,48,.08); --shadow-lg:0 10px 30px rgba(10,60,48,.16);
+    --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1513; --surface:#16211e; --surface2:#1b2925; --ink:#e8f1ee; --muted:#9db4ad;
+      --line:#273a35; --brand:#2fbf97; --brand-dark:#2fbf97; --brand-soft:#173a30;
+      --price:#3ecfa6; --chip:#1b2925; --shadow:0 2px 10px rgba(0,0,0,.35); --shadow-lg:0 10px 30px rgba(0,0,0,.5);
+      --warn-bg:#2c2413; --warn-line:#57451d; --warn-ink:#eec27a;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Tajawal",system-ui,sans-serif;background:var(--bg);color:var(--ink);
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  h1,h2,h3,.brand-name{font-family:"Cairo","Tajawal",sans-serif}
+  button,[role="button"],select,input{font-family:inherit}
+  button,select,input[type="search"]{min-height:44px}
+  a{color:inherit}
+  img{display:block;max-width:100%}
+
+  /* ---------- Header ---------- */
+  header.top{position:sticky;top:0;z-index:40;background:linear-gradient(135deg,#0b7a5f,#0ea5a4);color:#fff;box-shadow:var(--shadow)}
+  .top-in{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+  .logo{width:44px;height:44px;flex:0 0 auto;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:12px;display:grid;place-items:center}
+  .logo svg{width:28px;height:28px}
+  .brand-name{font-size:1.12rem;font-weight:800;line-height:1.25}
+  .brand-sub{font-size:.78rem;opacity:.88}
+  .fav-btn{margin-inline-start:auto;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:0 14px;display:flex;align-items:center;gap:7px;cursor:pointer;font-weight:700;font-size:.9rem;min-height:44px}
+  .fav-btn[aria-pressed="true"]{background:#fff;color:#0b7a5f}
+  .fav-btn svg{width:19px;height:19px}
+
+  /* ---------- Hero / search ---------- */
+  .hero{background:linear-gradient(135deg,#0b7a5f,#0ea5a4);color:#fff;padding:6px 16px 20px}
+  .hero-in{max-width:1100px;margin:0 auto}
+  .hero h1{font-size:1.45rem;margin:8px 0 4px;font-weight:900}
+  .hero p{margin:0 0 14px;opacity:.92;font-size:.95rem}
+  .searchbar{display:flex;gap:8px;background:var(--surface);border-radius:14px;padding:6px;box-shadow:var(--shadow-lg)}
+  .searchbar input{flex:1;border:0;outline:0;background:transparent;color:var(--ink);font-size:1rem;padding:0 10px;min-width:0}
+  .searchbar button{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:0 20px;font-weight:800;cursor:pointer;font-size:.95rem}
+  .hero-stats{display:flex;gap:16px;margin-top:12px;font-size:.85rem;opacity:.95;flex-wrap:wrap}
+  .hero-stats b{font-size:1rem}
+
+  main{max-width:1100px;margin:0 auto;padding:14px 16px 30px}
+
+  /* ---------- Moderation banner ---------- */
+  .rule{display:flex;gap:12px;background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-ink);
+    border-radius:var(--radius);padding:12px 14px;margin:4px 0 16px;align-items:flex-start}
+  .rule svg{width:26px;height:26px;flex:0 0 auto;margin-top:2px}
+  .rule b{font-family:"Cairo",sans-serif}
+  .rule p{margin:2px 0 0;font-size:.9rem;line-height:1.6}
+
+  /* ---------- Categories ---------- */
+  .cats{display:flex;gap:8px;flex-wrap:wrap;padding:2px 2px 10px}
+  .cat{flex:0 0 auto;display:flex;align-items:center;gap:8px;background:var(--surface);border:1.5px solid var(--line);
+    color:var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:700;font-size:.92rem;min-height:44px}
+  .cat svg{width:20px;height:20px}
+  .cat.active{background:var(--brand);border-color:var(--brand);color:#fff}
+
+  /* ---------- Filters ---------- */
+  .filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 6px}
+  .filters label{font-size:.8rem;color:var(--muted);font-weight:700;display:block;margin-bottom:4px}
+  .filters select{width:100%;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:0 10px;font-size:.95rem}
+  @media(min-width:720px){.filters{grid-template-columns:repeat(4,1fr)}}
+  .count{color:var(--muted);font-size:.9rem;margin:10px 2px}
+  .count b{color:var(--ink)}
+
+  /* ---------- Cards grid ---------- */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(min-width:720px){.grid{grid-template-columns:repeat(3,1fr);gap:16px}}
+  @media(min-width:1024px){.grid{grid-template-columns:repeat(4,1fr)}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);cursor:pointer;display:flex;flex-direction:column;text-align:start;padding:0}
+  .card:focus-visible{outline:3px solid var(--turq);outline-offset:2px}
+  .card .ph{position:relative;aspect-ratio:4/3;background:var(--surface2)}
+  .card .ph img{width:100%;height:100%;object-fit:cover}
+  .badge{position:absolute;top:8px;inset-inline-start:8px;background:rgba(7,40,32,.82);color:#fff;font-size:.72rem;font-weight:700;border-radius:999px;padding:3px 10px}
+  .badge.new{background:var(--brand)}
+  .feat{position:absolute;bottom:8px;inset-inline-start:8px;background:#f5b921;color:#3d2c00;font-size:.72rem;font-weight:800;border-radius:999px;padding:3px 10px}
+  .heart{position:absolute;top:6px;inset-inline-end:6px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow)}
+  .heart svg{width:20px;height:20px;fill:none;stroke:#0b7a5f;stroke-width:2}
+  .heart.on svg{fill:#e0245e;stroke:#e0245e}
+  .card .bd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .price{color:var(--price);font-weight:900;font-family:"Cairo",sans-serif;font-size:1.06rem}
+  .price small{font-size:.72rem;font-weight:700}
+  .ttl{font-weight:700;font-size:.96rem;line-height:1.45}
+  .meta{color:var(--muted);font-size:.8rem;display:flex;gap:6px;align-items:center;margin-top:auto}
+  .meta svg{width:14px;height:14px;flex:0 0 auto}
+
+  .empty{background:var(--surface);border:1.5px dashed var(--line);border-radius:var(--radius);padding:34px 18px;text-align:center;color:var(--muted)}
+  .empty h3{color:var(--ink);margin:0 0 6px;font-size:1.1rem}
+  .empty button{margin-top:12px;background:var(--brand);color:#fff;border:0;border-radius:10px;padding:0 22px;font-weight:800;cursor:pointer}
+
+  /* ---------- Detail ---------- */
+  .hidden{display:none!important}
+  .back-btn{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1.5px solid var(--line);color:var(--ink);border-radius:999px;padding:0 18px;font-weight:800;cursor:pointer;margin-bottom:12px;min-height:44px}
+  .back-btn svg{width:18px;height:18px}
+  .detail{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+  .detail .ph{position:relative;background:var(--surface2)}
+  .detail .ph img{width:100%;max-height:460px;object-fit:cover}
+  @media(max-width:640px){.detail .ph img{max-height:320px}}
+  .detail .inner{padding:18px}
+  .detail .price{font-size:1.55rem}
+  .detail h2{margin:4px 0 8px;font-size:1.3rem;line-height:1.5}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .chip{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:.85rem;font-weight:700;display:inline-flex;gap:6px;align-items:center}
+  .chip svg{width:15px;height:15px}
+  .specs{width:100%;border-collapse:collapse;margin:14px 0;font-size:.95rem}
+  .specs th,.specs td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:start}
+  .specs th{color:var(--muted);font-weight:700;width:38%}
+  .desc{line-height:1.9;font-size:.98rem}
+  .seller{display:flex;align-items:center;gap:12px;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:16px}
+  .avatar{width:48px;height:48px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-family:"Cairo",sans-serif;font-weight:800;font-size:1.15rem;flex:0 0 auto}
+  .seller .nm{font-weight:800}
+  .seller .sb{color:var(--muted);font-size:.83rem}
+  .stars{color:#f5b921;font-size:.9rem;letter-spacing:2px}
+  .safety{margin-top:14px;background:var(--brand-soft);border-radius:14px;padding:12px 14px;font-size:.88rem;line-height:1.8}
+  .safety b{font-family:"Cairo",sans-serif}
+  .contact-bar{position:sticky;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);
+    padding:10px 12px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;gap:10px;margin-top:16px}
+  .contact-bar a{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font-weight:800;font-size:1rem;border-radius:12px;min-height:52px;color:#fff}
+  .contact-bar svg{width:22px;height:22px}
+  .btn-wa{background:var(--wa)} .btn-wa:active{background:var(--wa-dark)}
+  .btn-call{background:var(--brand)}
+  .related{margin-top:22px}
+  .related h3{font-size:1.1rem;margin:0 0 12px}
+
+  footer{background:var(--surface);border-top:1px solid var(--line);margin-top:34px}
+  .foot-in{max-width:1100px;margin:0 auto;padding:22px 16px 30px;color:var(--muted);font-size:.9rem;line-height:1.9}
+  .foot-in b{color:var(--ink);font-family:"Cairo",sans-serif}
+  .foot-cols{display:grid;gap:16px}
+  @media(min-width:720px){.foot-cols{grid-template-columns:1.3fr 1fr 1fr}}
+  .foot-cols ul{margin:6px 0 0;padding:0 18px 0 0}
+  .toast{position:fixed;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));inset-inline-start:50%;transform:translateX(50%) translateY(20px);
+    background:#0d2b23;color:#fff;padding:11px 20px;border-radius:999px;font-weight:700;font-size:.9rem;opacity:0;pointer-events:none;transition:.25s;z-index:60;box-shadow:var(--shadow-lg)}
+  .toast.show{opacity:1;transform:translateX(50%) translateY(0)}
+
+  /* ---------- AdSense ---------- */
+  .ad-slot{margin:14px 0;text-align:center;min-height:0}
+  .ad-slot ins{display:block}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17" r="3.4"/><circle cx="18.5" cy="17" r="3.4"/><path d="M5.5 17 9.5 9h5l4 8M9.5 9 8 5.5H6.2M14.5 9l-1.2-3.4h-1.8"/></svg>
+    </div>
+    <div>
+      <div class="brand-name">سوق الدراجات الهوائية السوداني</div>
+      <div class="brand-sub">بيع وشراء الدراجات وقطع الغيار في كل السودان</div>
+    </div>
+    <button class="fav-btn" id="favToggle" aria-pressed="false" title="عرض المفضلة">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.9-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.4 5 18.4 5c3.4 0 5.3 3.6 3.6 6.7C19.5 16.1 12 21 12 21z" transform="scale(.92) translate(1,0)"/></svg>
+      المفضلة <span id="favCount">0</span>
+    </button>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-in">
+    <h1>دراجتك الجاية… تلقاها هنا</h1>
+    <p>إعلانات بائعين من الخرطوم وأم درمان وبورتسودان وباقي المدن — تواصل مع البائع مباشرة بالواتساب أو الاتصال.</p>
+    <form class="searchbar" id="searchForm" role="search">
+      <input type="search" id="q" placeholder="ابحث عن دراجة، ماركة، قطعة غيار…" aria-label="بحث" />
+      <button type="submit">بحث</button>
+    </form>
+    <div class="hero-stats">
+      <span><b>15</b> إعلانًا نشطًا</span>
+      <span><b>8</b> مدن</span>
+      <span><b>4</b> تصنيفات</span>
+    </div>
+  </div>
+</div>
+
+<main>
+  <!-- ===== Home view ===== -->
+  <section id="homeView">
+    <div class="rule" role="note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9-4-1.3-7-4.4-7-9V6z"/><path d="M9.5 12l2 2 3.5-4"/></svg>
+      <div>
+        <b>قاعدة الإشراف في السوق</b>
+        <p>الدراجات النارية (المواتر والدبابات) <b>محظورة تمامًا</b> ولا تُنشر هنا. الدراجات <b>الكهربائية</b> مسموحة ومرحّب بها، وكل إعلان يمر بمراجعة المشرف قبل ظهوره.</p>
+      </div>
+    </div>
+
+    <nav class="cats" id="cats" aria-label="التصنيفات"></nav>
+
+    <div class="filters">
+      <div>
+        <label for="fCity">المدينة</label>
+        <select id="fCity"><option value="">كل المدن</option></select>
+      </div>
+      <div>
+        <label for="fCond">الحالة</label>
+        <select id="fCond">
+          <option value="">الكل</option><option value="جديد">جديد</option><option value="مستعمل">مستعمل</option>
+        </select>
+      </div>
+      <div>
+        <label for="fPrice">السعر (جنيه سوداني)</label>
+        <select id="fPrice">
+          <option value="">كل الأسعار</option>
+          <option value="0-100000">أقل من 100 ألف</option>
+          <option value="100000-500000">100 – 500 ألف</option>
+          <option value="500000-1000000">500 ألف – مليون</option>
+          <option value="1000000-999999999">أكثر من مليون</option>
+        </select>
+      </div>
+      <div>
+        <label for="fSort">الترتيب</label>
+        <select id="fSort">
+          <option value="new">الأحدث أولًا</option>
+          <option value="asc">السعر: من الأقل</option>
+          <option value="desc">السعر: من الأعلى</option>
+        </select>
+      </div>
+    </div>
+
+    <p class="count" id="count"></p>
+
+    <div class="ad-slot" aria-hidden="true">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-5261767185688825"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <div class="empty hidden" id="empty">
+      <h3>لا توجد نتائج مطابقة</h3>
+      <p>جرّب كلمة بحث مختلفة أو وسّع نطاق التصفية.</p>
+      <button id="resetBtn" type="button">إعادة تعيين التصفية</button>
+    </div>
+
+    <div class="ad-slot" aria-hidden="true">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-5261767185688825"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+  </section>
+
+  <!-- ===== Detail view ===== -->
+  <section id="detailView" class="hidden">
+    <button class="back-btn" id="backBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      عودة للإعلانات
+    </button>
+    <article class="detail" id="detailBox"></article>
+    <div class="related">
+      <h3>إعلانات مشابهة</h3>
+      <div class="grid" id="relatedGrid"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div class="foot-cols">
+      <div>
+        <b>سوق الدراجات الهوائية السوداني</b>
+        <p>منصة مجتمع «سوق الدراجات الهوائية السوداني» — تجمّع سوداني لعشّاق الدراجات: بيع وشراء الدراجات الهوائية والكهربائية وقطع الغيار والإكسسوارات بين الأعضاء مباشرة.</p>
+      </div>
+      <div>
+        <b>قواعد السوق</b>
+        <ul>
+          <li>الدراجات النارية محظورة — كهربائية فقط من ذات المحرك</li>
+          <li>كل إعلان يُراجع قبل النشر</li>
+          <li>قابل البائع في مكان عام وافحص الدراجة قبل الدفع</li>
+        </ul>
+      </div>
+      <div>
+        <b>التصنيفات</b>
+        <ul>
+          <li>دراجة هوائية</li>
+          <li>دراجة كهربائية</li>
+          <li>قطع غيار</li>
+          <li>إكسسوارات</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var LISTINGS = [
+ {id:1, title:"دراجة جبلية Orbea Occam SL — مساعدات Fox كاملة", cat:"bike", price:2450000, cond:"جديد", city:"الخرطوم بحري", brand:"Orbea", size:"29 بوصة — مقاس M", seller:"متجر النيل للدراجات", phone:"249912345678", rating:5, sales:34, featured:true, date:"قبل ساعتين", img:"img01.jpg", alt:"دراجة جبلية Orbea خضراء بمساعدات كاملة", desc:"دراجة جبلية احترافية بمساعد أمامي وخلفي Fox، تروس 1×12، فرامل قرصية هيدروليك وإطارات Maxxis عريضة جاهزة للطرق الوعرة والرحلات الطويلة. جديدة بالكرتونة مع ضمان المتجر سنة على الهيكل."},
+ {id:2, title:"دراجة كهربائية مدينة 26 بوصة — بطارية 36V مدى 60 كم", cat:"ebike", price:1850000, cond:"جديد", city:"الخرطوم", brand:"Ancheer", size:"26 بوصة", seller:"محلات البركة للكهربائية", phone:"249123456789", rating:5, sales:21, featured:true, date:"قبل 3 ساعات", img:"img02.jpg", alt:"دراجة كهربائية سوداء للمشاوير داخل المدينة", desc:"دراجة كهربائية عملية للمشاوير اليومية والدوام: محرك 350W، بطارية ليثيوم قابلة للفك والشحن في البيت، شاشة عرض، إضاءة أمامية، حامل خلفي وشنطة مقود. المدى حتى 60 كم بالشحنة الواحدة، وتُقاد بالبدال أيضًا عند نفاد البطارية."},
+ {id:3, title:"دراجة جبلية هاردتيل 29 — تروس شيمانو 21 سرعة", cat:"bike", price:780000, cond:"مستعمل", city:"أم درمان", brand:"Trinx", size:"29 بوصة — مقاس L", seller:"أبوبكر الصادق", phone:"249987654321", rating:4, sales:6, featured:false, date:"قبل 5 ساعات", img:"img03.jpg", alt:"دراجة جبلية هاردتيل على طريق ترابي", desc:"هاردتيل بحالة ممتازة، استعمال شخصي سنة واحدة فقط. مساعد أمامي بقفل، فرامل قرصية، صيانة كاملة قبل أسبوع (سلسلة جديدة وزيت فرامل). البيع لشراء كهربائية — السعر قابل للتفاوض البسيط للجادين."},
+ {id:4, title:"دراجة كهربائية فات بايك 20 — إطارات عريضة وسلة أمامية", cat:"ebike", price:2100000, cond:"جديد", city:"بورتسودان", brand:"Coswheel", size:"20 بوصة", seller:"معرض البحر الأحمر", phone:"249901122334", rating:5, sales:12, featured:true, date:"أمس", img:"img04.jpg", alt:"دراجة كهربائية فات بايك بإطارات عريضة بلون رملي", desc:"فات بايك كهربائية بإطارات عريضة تناسب طرق بورتسودان الرملية والكورنيش: محرك 500W، بطارية 48V، مساعد خلفي، سلة أمامية وحامل خلفي للأغراض. جديدة مع الشاحن الأصلي وكتيب التشغيل."},
+ {id:5, title:"دراجة طريق (رود) خفيفة — هيكل ألمنيوم وتروس 16 سرعة", cat:"bike", price:1150000, cond:"مستعمل", city:"الخرطوم", brand:"Bianchi", size:"28 بوصة — مقاس 54", seller:"كابتن يوسف عثمان", phone:"249911223344", rating:4, sales:3, featured:false, date:"أمس", img:"img05.jpg", alt:"دراجة طريق رياضية خفيفة", desc:"دراجة رود لعشاق السرعة والتمرين على الكورنيش وشارع النيل. وزن خفيف، إطارات 700×25 جديدة، تم تغيير الشريط والوايرات قبل شهر. تُباع مع عداد سرعة وقفل هدية."},
+ {id:6, title:"دراجة مدينة كلاسيكية بسلة أمامية — مريحة للبنات والدوام", cat:"bike", price:420000, cond:"جديد", city:"ود مدني", brand:"Britannia", size:"26 بوصة", seller:"متجر الجزيرة", phone:"249922334455", rating:5, sales:18, featured:false, date:"قبل يومين", img:"img06.jpg", alt:"دراجة مدينة كلاسيكية بيضاء بسلة أمامية", desc:"دراجة مدينة أنيقة ومريحة: مقعد عريض بنوابض، سلة أمامية للمقاضي، واقيات طين وسلسلة مغطاة. مثالية للمشاوير القصيرة والسوق والجامعة. متوفرة باللون الأبيض والأسود."},
+ {id:7, title:"دراجة هجينة Trek FX 3 — فرامل قرصية", cat:"bike", price:690000, cond:"مستعمل", city:"الخرطوم", brand:"Trek", size:"28 بوصة — مقاس M", seller:"عمر الفاروق", phone:"249933445566", rating:4, sales:8, featured:false, date:"قبل يومين", img:"img07.jpg", alt:"دراجة هجينة Trek سوداء", desc:"هجينة أصلية من Trek تجمع بين سرعة الرود وراحة المدينة. فرامل قرصية هيدروليك، تروس شيمانو 2×9، حالة الميكانيكا ممتازة وخدوش بسيطة في الدهان. سبب البيع: السفر."},
+ {id:8, title:"دراجة BMX فري ستايل 20 بوصة", cat:"bike", price:260000, cond:"مستعمل", city:"أم درمان", brand:"Stolen", size:"20 بوصة", seller:"محمد الأمين", phone:"249944556677", rating:4, sales:5, featured:false, date:"قبل 3 أيام", img:"img08.jpg", alt:"دراجة BMX خضراء للحركات الاستعراضية", desc:"BMX قوية للحركات والقفزات: هيكل كرومولي، بيقات (أوتاد) أمامية وخلفية، فرامل U خلفية. تم تغيير الإطار الخلفي والجنزير قبل شهرين. مناسبة للشباب من 12 سنة وفوق."},
+ {id:9, title:"دراجة قابلة للطي 16 بوصة — خفيفة للسيارة والمكتب", cat:"bike", price:540000, cond:"جديد", city:"الخرطوم", brand:"Vivius", size:"16 بوصة", seller:"محلات البركة للكهربائية", phone:"249123456789", rating:5, sales:9, featured:false, date:"قبل 3 أيام", img:"img09.jpg", alt:"دراجة سوداء قابلة للطي بعجلات صغيرة", desc:"تُطوى في ثوانٍ وتدخل شنطة العربية أو تحت المكتب. 6 سرعات، واقيات طين، وزن 12 كجم فقط. ممتازة لمن يجمع بين العربية والدراجة في مشاويره داخل الخرطوم."},
+ {id:10, title:"دراجة أطفال 20 بوصة — 6 سرعات ومساعد أمامي", cat:"bike", price:185000, cond:"جديد", city:"كسلا", brand:"Guardian", size:"20 بوصة", seller:"متجر الشرق للأطفال", phone:"249955667788", rating:5, sales:27, featured:false, date:"قبل 4 أيام", img:"img10.jpg", alt:"دراجة أطفال زرقاء مقاس 20 بوصة", desc:"دراجة أطفال آمنة بفرامل سهلة الضغط مصممة لأيدي الصغار، ومساعد أمامي لامتصاص المطبات. مناسبة لأعمار 6–10 سنوات. معها خوذة أطفال هدية وجرس."},
+ {id:11, title:"طقم تروس شيمانو كامل + سلسلة وكاسيت 9 سرعات", cat:"parts", price:95000, cond:"جديد", city:"الخرطوم", brand:"Shimano", size:"كاسيت 11-32", seller:"ورشة النيل للصيانة", phone:"249966778899", rating:5, sales:41, featured:false, date:"قبل 4 أيام", img:"img11.jpg", alt:"قطع غيار دراجات: تروس وسلسلة وكاسيت على طاولة ورشة", desc:"طقم نقل حركة كامل أصلي: مبدّل خلفي وأمامي شيمانو، كاسيت 9 سرعات، سلسلة KMC وكرنك ثلاثي. يناسب أغلب الدراجات الجبلية والهجينة. التركيب مجانًا عند الشراء من الورشة."},
+ {id:12, title:"قطع غيار وعدة صيانة — جنازير، فرامل، بلي ومفاتيح", cat:"parts", price:60000, cond:"جديد", city:"عطبرة", brand:"متعدد", size:"طقم ورشة", seller:"محلات النيلين", phone:"249977889900", rating:4, sales:15, featured:false, date:"قبل 5 أيام", img:"img12.jpg", alt:"عدة صيانة وقطع غيار دراجات مرتبة على سطح معدني", desc:"تشكيلة قطع غيار للورش والهواة: جنازير وكاسيتات، طقم بلي، مفاتيح مخروطية وعدة فك كاملة. البيع بالقطعة أو الطقم كاملًا بسعر خاص للورش."},
+ {id:13, title:"خوذة دراجة بإضاءة خلفية LED قابلة للشحن", cat:"acc", price:45000, cond:"جديد", city:"الخرطوم", brand:"Smart Helmet", size:"مقاس قابل للتعديل", seller:"متجر النيل للدراجات", phone:"249912345678", rating:5, sales:52, featured:false, date:"قبل 5 أيام", img:"img13.jpg", alt:"خوذة دراجة سوداء بإضاءة خلفية حمراء وكابل شحن", desc:"خوذة خفيفة بفتحات تهوية وإضاءة خلفية LED تُشحن بـ USB — ضرورية للقيادة الليلية في شوارعنا. حزام قابل للتعديل وبطانة داخلية قابلة للغسيل."},
+ {id:14, title:"كشاف LED أمامي قوي — يركب على المقود أو الخوذة", cat:"acc", price:18000, cond:"جديد", city:"بورتسودان", brand:"AGPTEK", size:"شحن USB", seller:"معرض البحر الأحمر", phone:"249901122334", rating:4, sales:63, featured:false, date:"قبل أسبوع", img:"img14.jpg", alt:"كشاف دراجة LED أبيض وأحمر يركب على الخوذة", desc:"كشاف أمامي وخلفي في قطعة واحدة: إضاءة بيضاء للأمام وحمراء للخلف، 3 أوضاع تشغيل، مقاوم للماء ويُشحن بـ USB. يركب على المقود أو الخوذة بالقاعدة المرفقة."},
+ {id:15, title:"دراجة مدينة مستعملة — حالة جيدة وسعر مناسب", cat:"bike", price:310000, cond:"مستعمل", city:"الأبيض", brand:"Brompton Style", size:"20 بوصة", seller:"الطاهر إبراهيم", phone:"249988990011", rating:4, sales:2, featured:false, date:"قبل أسبوع", img:"img15.jpg", alt:"دراجة مدينة أثناء قيادتها في الشارع", desc:"دراجة مدينة عملية استعمال يومي، الصورة من قيادتها الفعلية. فرامل وتروس شغالة تمامًا، تحتاج فقط إطار أمامي جديد وسعره محسوب من الثمن. المعاينة في الأبيض — حي القبة."}
+];
+
+var CATS = [
+ {k:"", label:"الكل", icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>'},
+ {k:"bike", label:"دراجة هوائية", icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17" r="3.4"/><circle cx="18.5" cy="17" r="3.4"/><path d="M5.5 17 9.5 9h5l4 8M9.5 9 8 5.5H6.2"/></svg>'},
+ {k:"ebike", label:"دراجة كهربائية", icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17" r="3.4"/><circle cx="18.5" cy="17" r="3.4"/><path d="M5.5 17 9.5 9h5l4 8"/><path d="M12.6 3.5 10 8h2.4l-1 3 3.4-4.7h-2.4z" fill="currentColor" stroke="none"/></svg>'},
+ {k:"parts", label:"قطع غيار", icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>'},
+ {k:"acc", label:"إكسسوارات", icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15a8 8 0 0 1 16 0z"/><path d="M2.5 15h19M12 7V4.5M9 4.5h6"/></svg>'}
+];
+var CAT_LABEL = {"bike":"دراجة هوائية","ebike":"دراجة كهربائية","parts":"قطع غيار","acc":"إكسسوارات"};
+
+var state = {cat:"", q:"", city:"", cond:"", price:"", sort:"new", favOnly:false};
+var favs = {};
+var $ = function(id){return document.getElementById(id);};
+
+function fmt(n){ return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+function buildCats(){
+  $("cats").innerHTML = CATS.map(function(c){
+    return '<button type="button" class="cat'+(state.cat===c.k?" active":"")+'" data-cat="'+c.k+'">'+c.icon+esc(c.label)+'</button>';
+  }).join("");
+  var btns = $("cats").querySelectorAll(".cat");
+  for(var i=0;i<btns.length;i++){ btns[i].addEventListener("click", function(){ state.cat=this.getAttribute("data-cat"); buildCats(); render(); }); }
+}
+function buildCities(){
+  var seen={}, cities=[];
+  LISTINGS.forEach(function(l){ if(!seen[l.city]){seen[l.city]=1; cities.push(l.city);} });
+  $("fCity").innerHTML = '<option value="">كل المدن</option>' + cities.map(function(c){return '<option value="'+esc(c)+'">'+esc(c)+'</option>';}).join("");
+}
+
+function filtered(){
+  var out = LISTINGS.filter(function(l){
+    if(state.cat && l.cat!==state.cat) return false;
+    if(state.city && l.city!==state.city) return false;
+    if(state.cond && l.cond!==state.cond) return false;
+    if(state.favOnly && !favs[l.id]) return false;
+    if(state.price){ var p=state.price.split("-"); if(l.price < +p[0] || l.price > +p[1]) return false; }
+    if(state.q){ var hay=(l.title+" "+l.brand+" "+l.city+" "+CAT_LABEL[l.cat]); if(hay.indexOf(state.q)===-1) return false; }
+    return true;
+  });
+  if(state.sort==="asc") out.sort(function(a,b){return a.price-b.price;});
+  else if(state.sort==="desc") out.sort(function(a,b){return b.price-a.price;});
+  else out.sort(function(a,b){return (b.featured-a.featured) || (a.id-b.id);});
+  return out;
+}
+
+function cardHTML(l){
+  var fav = favs[l.id] ? " on" : "";
+  return '<article class="card" tabindex="0" role="button" data-id="'+l.id+'" aria-label="'+esc(l.title)+'">'
+    + '<div class="ph"><img src="'+l.img+'" alt="'+esc(l.alt)+'" loading="lazy" />'
+    + '<span class="badge'+(l.cond==="جديد"?" new":"")+'">'+l.cond+'</span>'
+    + (l.featured ? '<span class="feat">إعلان مميز</span>' : '')
+    + '<button type="button" class="heart'+fav+'" data-fav="'+l.id+'" aria-label="حفظ في المفضلة"><svg viewBox="0 0 24 24"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8z"/></svg></button>'
+    + '</div><div class="bd">'
+    + '<div class="price">'+fmt(l.price)+' <small>جنيه سوداني</small></div>'
+    + '<div class="ttl">'+esc(l.title)+'</div>'
+    + '<div class="meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6.5-5.4-6.5-10.2A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.8C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.8" r="2.3"/></svg>'
+    + esc(l.city)+' · '+esc(l.date)+'</div>'
+    + '</div></article>';
+}
+
+function bindCards(scope){
+  var cards = scope.querySelectorAll(".card");
+  for(var i=0;i<cards.length;i++){
+    cards[i].addEventListener("click", function(e){
+      if(e.target.closest("[data-fav]")) return;
+      openDetail(+this.getAttribute("data-id"));
+    });
+    cards[i].addEventListener("keydown", function(e){ if(e.key==="Enter") openDetail(+this.getAttribute("data-id")); });
+  }
+  var hearts = scope.querySelectorAll("[data-fav]");
+  for(var j=0;j<hearts.length;j++){
+    hearts[j].addEventListener("click", function(e){
+      e.stopPropagation();
+      var id = +this.getAttribute("data-fav");
+      if(favs[id]){ delete favs[id]; toast("أُزيل من المفضلة"); } else { favs[id]=1; toast("أُضيف إلى المفضلة"); }
+      updateFavCount(); render(); if(!$("detailView").classList.contains("hidden")) renderRelated(currentId);
+    });
+  }
+}
+
+function render(){
+  var list = filtered();
+  $("grid").innerHTML = list.map(cardHTML).join("");
+  $("empty").classList.toggle("hidden", list.length>0);
+  $("count").innerHTML = state.favOnly ? 'تعرض <b>'+list.length+'</b> من إعلاناتك المفضلة' : 'عُرض <b>'+list.length+'</b> من أصل <b>'+LISTINGS.length+'</b> إعلانًا';
+  bindCards($("grid"));
+}
+
+function updateFavCount(){ $("favCount").textContent = Object.keys(favs).length; }
+
+var toastTimer;
+function toast(msg){
+  var t=$("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove("show");},1800);
+}
+
+var currentId = null;
+function openDetail(id){
+  var l = null;
+  LISTINGS.forEach(function(x){ if(x.id===id) l=x; });
+  if(!l) return;
+  currentId = id;
+  var waText = encodeURIComponent("مرحبًا، أنا مهتم بإعلانك في سوق الدراجات السوداني: «"+l.title+"» بسعر "+fmt(l.price)+" جنيه. هل ما زال متوفرًا؟");
+  var stars = ""; for(var i=0;i<5;i++){ stars += i<l.rating ? "★" : "☆"; }
+  $("detailBox").innerHTML =
+      '<div class="ph"><img src="'+l.img+'" alt="'+esc(l.alt)+'" />'
+    + '<span class="badge'+(l.cond==="جديد"?" new":"")+'">'+l.cond+'</span>'
+    + (l.featured ? '<span class="feat">إعلان مميز</span>' : '') + '</div>'
+    + '<div class="inner">'
+    + '<div class="price">'+fmt(l.price)+' <small>جنيه سوداني</small></div>'
+    + '<h2>'+esc(l.title)+'</h2>'
+    + '<div class="chips">'
+    +   '<span class="chip">'+esc(CAT_LABEL[l.cat])+'</span>'
+    +   '<span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6.5-5.4-6.5-10.2A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.8C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.8" r="2.3"/></svg>'+esc(l.city)+'</span>'
+    +   '<span class="chip">'+esc(l.date)+'</span>'
+    +   '<span class="chip">الحالة: '+esc(l.cond)+'</span>'
+    + '</div>'
+    + '<table class="specs">'
+    +   '<tr><th>الماركة</th><td>'+esc(l.brand)+'</td></tr>'
+    +   '<tr><th>المقاس</th><td>'+esc(l.size)+'</td></tr>'
+    +   '<tr><th>التصنيف</th><td>'+esc(CAT_LABEL[l.cat])+'</td></tr>'
+    +   '<tr><th>المدينة</th><td>'+esc(l.city)+'</td></tr>'
+    + '</table>'
+    + '<p class="desc">'+esc(l.desc)+'</p>'
+    + '<div class="seller"><div class="avatar">'+esc(l.seller.charAt(0))+'</div>'
+    +   '<div><div class="nm">'+esc(l.seller)+'</div>'
+    +   '<div class="stars" aria-label="تقييم '+l.rating+' من 5">'+stars+'</div>'
+    +   '<div class="sb">'+l.sales+' عملية بيع سابقة · بائع مسجّل في السوق</div></div></div>'
+    + '<div class="safety"><b>نصيحة أمان:</b> قابل البائع في مكان عام، افحص الدراجة وجرّبها بنفسك قبل الدفع، ولا تحوّل مبلغًا مقدمًا لشخص لم تقابله.</div>'
+    + '</div>'
+    + '<div class="contact-bar">'
+    +   '<a class="btn-wa" target="_blank" rel="noopener" href="https://wa.me/'+l.phone+'?text='+waText+'"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5-.3.6-.6.8-.4 1.1.7 1.2 1.6 2.1 2.8 2.7.3.2.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.4 0 .1 0 .7-.2 1.2z"/></svg>واتساب</a>'
+    +   '<a class="btn-call" href="tel:+'+l.phone+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>اتصال بالبائع</a>'
+    + '</div>';
+  renderRelated(id);
+  $("homeView").classList.add("hidden");
+  $("detailView").classList.remove("hidden");
+  window.scrollTo({top:0});
+}
+function renderRelated(id){
+  var cur=null; LISTINGS.forEach(function(x){ if(x.id===id) cur=x; });
+  var rel = LISTINGS.filter(function(x){ return x.id!==id && x.cat===cur.cat; }).slice(0,4);
+  if(rel.length<2){ rel = rel.concat(LISTINGS.filter(function(x){ return x.id!==id && x.cat!==cur.cat; }).slice(0, 4-rel.length)); }
+  $("relatedGrid").innerHTML = rel.map(cardHTML).join("");
+  bindCards($("relatedGrid"));
+}
+function closeDetail(){
+  $("detailView").classList.add("hidden");
+  $("homeView").classList.remove("hidden");
+  window.scrollTo({top:0});
+}
+
+$("backBtn").addEventListener("click", closeDetail);
+$("searchForm").addEventListener("submit", function(e){ e.preventDefault(); state.q = $("q").value.trim(); closeDetailIfOpen(); render(); });
+$("q").addEventListener("input", function(){ state.q = this.value.trim(); render(); });
+function closeDetailIfOpen(){ if(!$("detailView").classList.contains("hidden")) closeDetail(); }
+$("fCity").addEventListener("change", function(){ state.city=this.value; render(); });
+$("fCond").addEventListener("change", function(){ state.cond=this.value; render(); });
+$("fPrice").addEventListener("change", function(){ state.price=this.value; render(); });
+$("fSort").addEventListener("change", function(){ state.sort=this.value; render(); });
+$("resetBtn").addEventListener("click", function(){
+  state={cat:"",q:"",city:"",cond:"",price:"",sort:"new",favOnly:false};
+  $("q").value=""; $("fCity").value=""; $("fCond").value=""; $("fPrice").value=""; $("fSort").value="new";
+  $("favToggle").setAttribute("aria-pressed","false");
+  buildCats(); render();
+});
+$("favToggle").addEventListener("click", function(){
+  state.favOnly = !state.favOnly;
+  this.setAttribute("aria-pressed", state.favOnly ? "true" : "false");
+  closeDetailIfOpen(); render();
+});
+
+buildCats(); buildCities(); render();
+</script>
+</body>
+</html>
